@@ -1,4 +1,4 @@
-export interface InvestmentResult {
+export interface AnnualResult {
   year: number;
   investimentValue: number;
   interest: number;

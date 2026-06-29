@@ -2,7 +2,7 @@ import { Component, output } from '@angular/core';
 import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { ButtonModule } from 'primeng/button';
-import { type ModelInput } from '../../models/investment-input';
+import { type ModelInput } from '../../../../models/investment-input';
 
 @Component({
   selector: 'app-investment-input',
@@ -15,9 +15,9 @@ export class InvestmentInput {
 
   protected form = new FormGroup({
     initialInvestment: new FormControl<number>(0, [Validators.required, Validators.min(0)]),
-    annualInvestment:  new FormControl<number>(0, [Validators.required, Validators.min(0)]),
-    expectedReturn:    new FormControl<number>(0, [Validators.required, Validators.min(0.01)]),
-    duration:          new FormControl<number>(0, [Validators.required, Validators.min(1)]),
+    annualInvestment: new FormControl<number>(0, [Validators.required, Validators.min(0)]),
+    expectedReturn: new FormControl<number>(0, [Validators.required, Validators.min(0.01)]),
+    duration: new FormControl<number>(0, [Validators.required, Validators.min(1)]),
   });
 
   protected onSubmit(): void {

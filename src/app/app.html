@@ -3,7 +3,13 @@
   <app-header />
 
   <main class="flex flex-col items-center justify-center p-4">
-      <app-investment-input />
+
+      <app-investment-input (dataForm)="onCalculate($event)"/>
+
+      @if (results) {
+        <app-investment-results [resultsData]="results"/>
+      }
+
   </main>
 
 </div>
