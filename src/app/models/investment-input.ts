@@ -1,6 +1,6 @@
-export interface InvestmentInput {
-  initialInvestiment: number;
+export interface ModelInput {
+  initialInvestment: number;
+  annualInvestment: number;
   expectedReturn: number;
-  anualInvestment: number;
   duration: number;
 }

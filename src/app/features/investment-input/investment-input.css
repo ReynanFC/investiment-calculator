@@ -1,0 +1,38 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.card-form {
+  @apply mt-6 w-full max-w-2xl rounded-3xl p-6 text-white;
+  background: linear-gradient(135deg, #155742 0%, rgba(3, 130, 87, 0.51) 100%);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+}
+
+.form-title {
+  @apply mb-6 text-2xl font-semibold text-white;
+}
+
+.input-group {
+  @apply flex flex-col gap-2;
+}
+
+.input-label {
+  @apply text-sm font-medium text-emerald-50;
+}
+
+:host ::ng-deep .p-inputnumber {
+  @apply w-full;
+}
+
+:host ::ng-deep .input-field {
+  @apply w-full rounded-xl border border-emerald-200 bg-white px-3.5 py-2.5 text-gray-800 shadow-sm outline-none transition;
+}
+
+:host ::ng-deep .input-field:focus {
+  @apply border-emerald-700 ring-3 ring-emerald-500/20;
+}
+
+.btn-submit {
+  @apply mt-6 w-full cursor-pointer rounded-xl bg-[#052e16] px-4 py-3.5 font-semibold text-white transition hover:bg-[#052e23];
+}

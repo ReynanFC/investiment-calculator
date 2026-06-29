@@ -1,1 +1,62 @@
-<p>investment-input works!</p>
+<form class="card-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <h2 class="form-title">Configure your investment</h2>
+
+  <div class="grid grid-cols-2 gap-4">
+
+    <div class="input-group">
+      <label class="input-label">Initial investment</label>
+      <p-inputNumber
+        name="initialInvestment"
+        mode="currency"
+        currency="BRL"
+        locale="pt-BR"
+        placeholder="R$ 0,00"
+        class="w-full"
+        inputClass="input-field"
+        formControlName="initialInvestment">
+      </p-inputNumber>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">Annual investment</label>
+      <p-inputNumber
+        name="annualInvestment"
+        mode="currency"
+        currency="BRL"
+        locale="pt-BR"
+        placeholder="R$ 0,00"
+        class="w-full"
+        inputClass="input-field"
+        formControlName="annualInvestment">
+      </p-inputNumber>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">Annual income (%)</label>
+      <p-inputNumber
+        name="expectedReturn"
+        suffix="%"
+        placeholder="Ex: 10"
+        [minFractionDigits]="1"
+        class="w-full"
+        inputClass="input-field"
+        formControlName="expectedReturn">
+      </p-inputNumber>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">Duration (years)</label>
+      <p-inputNumber
+        name="duration"
+        placeholder="Ex: 5"
+        class="w-full"
+        inputClass="input-field"
+        formControlName="duration">
+      </p-inputNumber>
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="form.invalid" class="btn-submit">
+    Calculate yield
+  </button>
+</form>
