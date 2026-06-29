@@ -4,8 +4,8 @@ import { AnnualResult } from '../../../models/investment-result';
 
 @Service()
 export class Investment {
-  calculateResults(data: ModelInput) : AnnualResult[] {
-    const annualResuts: AnnualResult[] = [];
+  calculateResults(data: ModelInput): AnnualResult[] {
+    const annualResults: AnnualResult[] = [];
 
     let totalBalance = data.initialInvestment;
     let totalInvested = data.initialInvestment;
@@ -13,22 +13,21 @@ export class Investment {
     const interestRate = data.expectedReturn / 100;
 
     for (let i = 1; i <= data.duration; i++) {
-
       const interestEarned = totalBalance * interestRate;
 
       totalBalance += interestEarned + data.annualInvestment;
       totalInvested += data.annualInvestment;
       accumulatedInterest += interestEarned;
 
-      annualResuts.push({
+      annualResults.push({
         year: i,
-        investimentValue: totalBalance,
         interest: interestEarned,
         totalInterest: accumulatedInterest,
-        InvestedCapital: totalInvested
+        investedCapital: totalInvested,
+        investimentValue: totalBalance
       });
     }
 
-    return annualResuts;
+    return annualResults;
   }
 }

@@ -13,7 +13,8 @@
         placeholder="R$ 0,00"
         class="w-full"
         inputClass="input-field"
-        formControlName="initialInvestment">
+        formControlName="initialInvestment"
+        >
       </p-inputNumber>
     </div>
 
@@ -32,12 +33,14 @@
     </div>
 
     <div class="input-group">
-      <label class="input-label">Annual income (%)</label>
+      <label class="input-label">Expected return</label>
       <p-inputNumber
         name="expectedReturn"
-        suffix="%"
-        placeholder="Ex: 10"
-        [minFractionDigits]="1"
+        prefix="%"
+        mode="decimal"
+        [minFractionDigits]="2"
+        [maxFractionDigits]="2"
+        placeholder="Ex: 10,00"
         class="w-full"
         inputClass="input-field"
         formControlName="expectedReturn">
